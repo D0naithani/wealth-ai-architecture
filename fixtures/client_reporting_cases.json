@@ -1,0 +1,344 @@
+{
+ "generatedBy": "site/tests/fixtures.test.ts",
+ "now": "2027-01-15T15:00:00.000Z",
+ "cases": [
+  {
+   "clientId": "inst1",
+   "attribution": {
+    "portfolioReturn": 3.384,
+    "benchmarkReturn": 2.984,
+    "activeReturn": 0.4,
+    "allocation": 0.18,
+    "selection": 0.237,
+    "interaction": -0.017,
+    "topContributor": "Technology",
+    "topDetractor": "Healthcare",
+    "sectors": [
+     {
+      "sector": "Technology",
+      "allocation": 0.05832,
+      "selection": 0.198,
+      "interaction": 0.018,
+      "total": 0.27432
+     },
+     {
+      "sector": "Healthcare",
+      "allocation": -0.00768,
+      "selection": -0.06,
+      "interaction": -0.01,
+      "total": -0.07768
+     },
+     {
+      "sector": "Financials",
+      "allocation": -0.00816,
+      "selection": 0.096,
+      "interaction": -0.006,
+      "total": 0.08184
+     },
+     {
+      "sector": "Industrials",
+      "allocation": 0.00216,
+      "selection": -0.022,
+      "interaction": -0.002,
+      "total": -0.02184
+     },
+     {
+      "sector": "Energy",
+      "allocation": 0.10768,
+      "selection": 0.054,
+      "interaction": -0.018,
+      "total": 0.14368
+     },
+     {
+      "sector": "Consumer",
+      "allocation": 0.00784,
+      "selection": -0.057,
+      "interaction": 0.003,
+      "total": -0.04616
+     },
+     {
+      "sector": "Other",
+      "allocation": 0.01984,
+      "selection": 0.028,
+      "interaction": -0.002,
+      "total": 0.04584
+     }
+    ]
+   },
+   "draft": "In Q4, the portfolio returned 3.38% against 2.98% for the benchmark, and outperformed by 40 bps. Stock selection contributed 24 bps and sector allocation 18 bps, with -2 bps from interaction. The largest contribution came from Technology (27 bps), while Healthcare detracted 8 bps. We will discuss positioning for the coming quarter with the client at the next review.",
+   "verifyDraft": {
+    "claims": [
+     {
+      "text": "3.38%",
+      "ok": true
+     },
+     {
+      "text": "2.98%",
+      "ok": true
+     },
+     {
+      "text": "40 bps",
+      "ok": true
+     },
+     {
+      "text": "24 bps",
+      "ok": true
+     },
+     {
+      "text": "18 bps",
+      "ok": true
+     },
+     {
+      "text": "-2 bps",
+      "ok": true
+     },
+     {
+      "text": "27 bps",
+      "ok": true
+     },
+     {
+      "text": "8 bps",
+      "ok": true
+     },
+     {
+      "text": "largest contribution: Technology",
+      "ok": true,
+      "expected": "Calculated: Technology"
+     },
+     {
+      "text": "Healthcare detracted",
+      "ok": true,
+      "expected": "Calculated: Healthcare"
+     },
+     {
+      "text": "outperformed",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   "tampered": "In Q4, the portfolio returned 3.10% against 2.98% for the benchmark, and outperformed by 40 bps. Stock selection contributed 24 bps and sector allocation 18 bps, with -2 bps from interaction. The largest contribution came from Energy (27 bps), while Healthcare detracted 8 bps. We will discuss positioning for the coming quarter with the client at the next review.",
+   "verifyTampered": {
+    "claims": [
+     {
+      "text": "3.10%",
+      "ok": false,
+      "expected": "Known values: 3.38%, 2.98%, 0.40%"
+     },
+     {
+      "text": "2.98%",
+      "ok": true
+     },
+     {
+      "text": "40 bps",
+      "ok": true
+     },
+     {
+      "text": "24 bps",
+      "ok": true
+     },
+     {
+      "text": "18 bps",
+      "ok": true
+     },
+     {
+      "text": "-2 bps",
+      "ok": true
+     },
+     {
+      "text": "27 bps",
+      "ok": true
+     },
+     {
+      "text": "8 bps",
+      "ok": true
+     },
+     {
+      "text": "largest contribution: Energy",
+      "ok": false,
+      "expected": "Calculated: Technology"
+     },
+     {
+      "text": "Healthcare detracted",
+      "ok": true,
+      "expected": "Calculated: Healthcare"
+     },
+     {
+      "text": "outperformed",
+      "ok": true
+     }
+    ],
+    "ok": false
+   }
+  },
+  {
+   "clientId": "inst2",
+   "attribution": {
+    "portfolioReturn": 2.734,
+    "benchmarkReturn": 2.984,
+    "activeReturn": -0.25,
+    "allocation": -0.21,
+    "selection": -0.095,
+    "interaction": 0.055,
+    "topContributor": "Healthcare",
+    "topDetractor": "Technology",
+    "sectors": [
+     {
+      "sector": "Technology",
+      "allocation": -0.11664,
+      "selection": -0.176,
+      "interaction": 0.032,
+      "total": -0.26064
+     },
+     {
+      "sector": "Healthcare",
+      "allocation": -0.01152,
+      "selection": 0.096,
+      "interaction": 0.024,
+      "total": 0.10848
+     },
+     {
+      "sector": "Financials",
+      "allocation": 0.00816,
+      "selection": -0.112,
+      "interaction": -0.007,
+      "total": -0.11084
+     },
+     {
+      "sector": "Industrials",
+      "allocation": -0.00216,
+      "selection": 0.044,
+      "interaction": -0.004,
+      "total": 0.03784
+     },
+     {
+      "sector": "Energy",
+      "allocation": -0.10768,
+      "selection": 0.024,
+      "interaction": 0.008,
+      "total": -0.07568
+     },
+     {
+      "sector": "Consumer",
+      "allocation": 0,
+      "selection": 0.057,
+      "interaction": 0,
+      "total": 0.057
+     },
+     {
+      "sector": "Other",
+      "allocation": 0.01984,
+      "selection": -0.028,
+      "interaction": 0.002,
+      "total": -0.00616
+     }
+    ]
+   },
+   "draft": "In Q4, the portfolio returned 2.73% against 2.98% for the benchmark, and underperformed by 25 bps. Stock selection contributed -10 bps and sector allocation -21 bps, with 6 bps from interaction. The largest contribution came from Healthcare (11 bps), while Technology detracted 26 bps. We will discuss positioning for the coming quarter with the client at the next review.",
+   "verifyDraft": {
+    "claims": [
+     {
+      "text": "2.73%",
+      "ok": true
+     },
+     {
+      "text": "2.98%",
+      "ok": true
+     },
+     {
+      "text": "25 bps",
+      "ok": true
+     },
+     {
+      "text": "-10 bps",
+      "ok": true
+     },
+     {
+      "text": "-21 bps",
+      "ok": true
+     },
+     {
+      "text": "6 bps",
+      "ok": true
+     },
+     {
+      "text": "11 bps",
+      "ok": true
+     },
+     {
+      "text": "26 bps",
+      "ok": true
+     },
+     {
+      "text": "largest contribution: Healthcare",
+      "ok": true,
+      "expected": "Calculated: Healthcare"
+     },
+     {
+      "text": "Technology detracted",
+      "ok": true,
+      "expected": "Calculated: Technology"
+     },
+     {
+      "text": "underperformed",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   "tampered": "In Q4, the portfolio returned 3.10% against 2.98% for the benchmark, and underperformed by 25 bps. Stock selection contributed -10 bps and sector allocation -21 bps, with 6 bps from interaction. The largest contribution came from Energy (11 bps), while Technology detracted 26 bps. We will discuss positioning for the coming quarter with the client at the next review.",
+   "verifyTampered": {
+    "claims": [
+     {
+      "text": "3.10%",
+      "ok": false,
+      "expected": "Known values: 2.73%, 2.98%, 0.25%"
+     },
+     {
+      "text": "2.98%",
+      "ok": true
+     },
+     {
+      "text": "25 bps",
+      "ok": true
+     },
+     {
+      "text": "-10 bps",
+      "ok": true
+     },
+     {
+      "text": "-21 bps",
+      "ok": true
+     },
+     {
+      "text": "6 bps",
+      "ok": true
+     },
+     {
+      "text": "11 bps",
+      "ok": true
+     },
+     {
+      "text": "26 bps",
+      "ok": true
+     },
+     {
+      "text": "largest contribution: Energy",
+      "ok": false,
+      "expected": "Calculated: Healthcare"
+     },
+     {
+      "text": "Technology detracted",
+      "ok": true,
+      "expected": "Calculated: Technology"
+     },
+     {
+      "text": "underperformed",
+      "ok": true
+     }
+    ],
+    "ok": false
+   }
+  }
+ ]
+}

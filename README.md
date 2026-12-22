@@ -23,14 +23,16 @@ AI and data architecture for an asset and wealth manager, from L2 blueprint to L
 
 ## Code
 
-- `site/`: demo website (React, TypeScript, Tailwind) and the decision engines, with unit tests
-- `python/`: permission-aware MCP server for advisor intelligence, and an evaluation harness for entitlements, licensing and grounding
-- `data/`: shared demo dataset used by both
+- `site/`: demo website (React, TypeScript, Tailwind) running the reference decision engines in the browser
+- `java/sentinel-service/`: SENTINEL as a Java HTTP service (decisions, releases with recheck, audit), no dependencies
+- `python/`: MCP server for advisor intelligence, evaluation harness, and the risk-rating and client-reporting engines
+- `data/`, `fixtures/`: shared demo data, and reference outputs that the Java and Python engines must match exactly
 
 ## Run locally
 
 ```bash
-cd site && npm install && npm run dev        # demos at http://localhost:5173
-cd site && npm test                          # engine tests
+cd site && npm install && npm run dev                                  # demos at http://localhost:5173
+cd site && npm test                                                    # TypeScript engine tests
+cd java/sentinel-service && ./test.sh                                  # Java tests (JDK 17+); ./run.sh starts the API
 cd python && pip install -e ".[test]" && pytest && python -m evals.run_evals
 ```

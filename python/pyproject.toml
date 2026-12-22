@@ -1,7 +1,7 @@
 [project]
 name = "advisor-mcp"
 version = "1.0.0"
-description = "Permission-aware MCP tool server for advisor intelligence, plus an evaluation harness (fictional data)"
+description = "Advisor intelligence MCP server, evaluation harness, and the risk-rating and client-reporting engines (fictional data)"
 requires-python = ">=3.10"
 dependencies = ["mcp>=2.0"]
 
@@ -17,7 +17,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["advisor_mcp", "evals"]
+packages = ["advisor_mcp", "evals", "engines"]
 
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"

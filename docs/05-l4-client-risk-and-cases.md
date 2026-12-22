@@ -1,6 +1,6 @@
 # 05 · L4 design · Client risk rating & case management (Salesforce)
 
-Prototype: `site/src/lib/engines/riskRating.ts` (reference logic + tests) and the *Client Risk & Cases* demo page.
+Executable specification: [`python/engines/risk_rating.py`](../python/engines/risk_rating.py) (scoring, triggers, maker-checker workflow, with parity tests), the reference engine used by the *Client Risk & Cases* demo page, and the configuration design below.
 
 Client risk ratings and reviews move from spreadsheets and email into Salesforce Financial Services Cloud, where client relationships already live. Rating rules are configuration, cases open automatically, and every approval follows maker-checker rules with a full audit trail.
 

@@ -1,6 +1,6 @@
 # 04 · L4 design · SENTINEL pre-trade control
 
-Prototype: `site/src/lib/engines/sentinel.ts` (engine + tests) and the *Sentinel Pre-Trade* demo page.
+Implementation: [`java/sentinel-service`](../java/sentinel-service) (HTTP service with decisions, releases and audit, matching the contract below), the reference engine in `site/src/lib/engines/sentinel.ts`, and the *Sentinel Pre-Trade* demo page. The Java service is tested against 1,296 reference cases.
 
 SENTINEL is a decision checkpoint between order entry and the broker. For each order intent it returns **Allow, Warn, Pause, Review or Block** with reason codes, binds that decision to the exact order version, and records every step. It adapts an earlier SENTINEL concept (a pre-commitment tool for self-directed traders) to advisors and portfolio managers trading for client accounts.
 
@@ -111,7 +111,7 @@ Stateless decision service (container) next to the OMS; reads positions and cash
 | Lost ack / partial fill | Lost ack → Unknown without blind retry; fills reconcile to broker state |
 | Release & replay | Unauthorised release fails; authorised release records reason, then rechecks; stored inputs reproduce the decision |
 
-Unit tests covering the rules and lifecycle are in `site/tests/sentinel.test.ts`.
+Tests covering the rules, lifecycle and HTTP API are in `java/sentinel-service/src/test` and `site/tests/sentinel.test.ts`.
 
 ## 9. Rollout
 
