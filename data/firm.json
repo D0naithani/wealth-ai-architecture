@@ -1,0 +1,29 @@
+{
+  "_note": "Entirely fictional. Larkspur Investment Partners, its people, clients, funds and figures are invented for this case study.",
+  "firm": {
+    "name": "Larkspur Investment Partners",
+    "description": "Mid-size asset and wealth manager: institutional mandates, US intermediary distribution through wholesalers, and a private wealth arm.",
+    "aumBillions": 48
+  },
+  "users": [
+    { "id": "u_priya", "name": "Priya Shah", "role": "wholesaler", "title": "Regional Wholesaler, Northeast", "territory": "Northeast" },
+    { "id": "u_marcus", "name": "Marcus Lee", "role": "wholesaler", "title": "Regional Wholesaler, West", "territory": "West" },
+    { "id": "u_elena", "name": "Elena Rossi", "role": "wealth_advisor", "title": "Private Wealth Advisor", "book": "PW-1" },
+    { "id": "u_daniel", "name": "Daniel Okoye", "role": "portfolio_manager", "title": "Portfolio Manager, Private Wealth" },
+    { "id": "u_hannah", "name": "Hannah Brooks", "role": "compliance", "title": "Compliance Officer" },
+    { "id": "u_sam", "name": "Sam Patel", "role": "operations", "title": "Client Operations Analyst" },
+    { "id": "u_grace", "name": "Grace Kim", "role": "compliance_senior", "title": "Head of Financial Crime Compliance" }
+  ],
+  "funds": [
+    { "id": "LCG", "name": "Larkspur Core Growth Fund", "assetClass": "US Equity", "sector": "Equity", "ret1y": 14.2, "ret5y": 11.8, "benchmark1y": 12.6, "benchmark5y": 11.1, "launched": 2009 },
+    { "id": "LDI", "name": "Larkspur Dividend Income Fund", "assetClass": "US Equity Income", "sector": "Equity", "ret1y": 9.4, "ret5y": 8.7, "benchmark1y": 10.1, "benchmark5y": 8.9, "launched": 2012 },
+    { "id": "LSB", "name": "Larkspur Short Duration Bond Fund", "assetClass": "Fixed Income", "sector": "Fixed Income", "ret1y": 5.1, "ret5y": 2.4, "benchmark1y": 4.8, "benchmark5y": 2.2, "launched": 2015 },
+    { "id": "LGO", "name": "Larkspur Global Opportunities Fund", "assetClass": "Global Equity", "sector": "Equity", "ret1y": 11.0, "ret5y": 9.2, "benchmark1y": 10.4, "benchmark5y": 8.1, "launched": 2017 },
+    { "id": "LMA", "name": "Larkspur Multi-Asset Income Fund", "assetClass": "Multi-Asset", "sector": "Multi-Asset", "ret1y": 7.3, "ret5y": 5.9, "benchmark1y": 7.0, "benchmark5y": 5.6, "launched": 2019 }
+  ],
+  "thirdPartyRatings": [
+    { "fundId": "LCG", "provider": "Licensed ratings vendor", "rating": "5 stars", "licence": "internal_only" },
+    { "fundId": "LGO", "provider": "Licensed ratings vendor", "rating": "4 stars", "licence": "internal_only" },
+    { "fundId": "LSB", "provider": "Licensed ratings vendor", "rating": "4 stars", "licence": "distribution_permitted" }
+  ]
+}

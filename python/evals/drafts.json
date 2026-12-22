@@ -1,0 +1,11 @@
+{
+  "_note": "Fixture drafts used to test the grounding grader itself. A live run grades real Claude drafts the same way.",
+  "cases": [
+    { "id": "good-retention", "advisor_id": "a1", "expect_ok": true,
+      "draft": "Hi Rebecca, thanks for your time. You have $42.5M with us across LCG and LDI; I'd value 20 minutes to review how they are working for your clients. LCG returned 14.2% over 1 year vs 12.6% for its benchmark." },
+    { "id": "hallucinated-return", "advisor_id": "a1", "expect_ok": false,
+      "draft": "Hi Rebecca, LCG returned 18.9% over the last year, well ahead of peers." },
+    { "id": "invented-flow", "advisor_id": "a3", "expect_ok": false,
+      "draft": "Hi Anika, your clients added $7.5M to our funds this quarter." }
+  ]
+}

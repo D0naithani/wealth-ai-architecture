@@ -1,0 +1,198 @@
+{
+  "_note": "Fictional private wealth clients and accounts. Prices and positions are illustrative.",
+  "clients": [
+    {
+      "id": "c1",
+      "name": "Margaret Hollis",
+      "advisorUserId": "u_elena",
+      "type": "individual",
+      "country": "US",
+      "pep": false,
+      "occupationRisk": "low",
+      "sourceOfWealthVerified": true,
+      "productComplexity": "standard",
+      "alerts90d": 0,
+      "adverseMedia": false,
+      "riskProfile": "moderate",
+      "lastReviewDaysAgo": 420
+    },
+    {
+      "id": "c2",
+      "name": "Hollow Creek Family Trust",
+      "advisorUserId": "u_elena",
+      "type": "trust",
+      "country": "US",
+      "pep": false,
+      "occupationRisk": "medium",
+      "sourceOfWealthVerified": true,
+      "productComplexity": "complex",
+      "alerts90d": 1,
+      "adverseMedia": false,
+      "riskProfile": "growth",
+      "lastReviewDaysAgo": 300
+    },
+    {
+      "id": "c3",
+      "name": "Viktor Aldane",
+      "advisorUserId": "u_elena",
+      "type": "individual",
+      "country": "high_risk_jurisdiction",
+      "pep": true,
+      "occupationRisk": "high",
+      "sourceOfWealthVerified": false,
+      "productComplexity": "complex",
+      "alerts90d": 3,
+      "adverseMedia": true,
+      "riskProfile": "aggressive",
+      "lastReviewDaysAgo": 380
+    },
+    {
+      "id": "c4",
+      "name": "Dr. Naomi Park",
+      "advisorUserId": "u_elena",
+      "type": "individual",
+      "country": "US",
+      "pep": false,
+      "occupationRisk": "low",
+      "sourceOfWealthVerified": true,
+      "productComplexity": "standard",
+      "alerts90d": 0,
+      "adverseMedia": false,
+      "riskProfile": "conservative",
+      "lastReviewDaysAgo": 90
+    },
+    {
+      "id": "c5",
+      "name": "Brightwater Holdings LLC",
+      "advisorUserId": "u_elena",
+      "type": "company",
+      "country": "offshore_centre",
+      "pep": false,
+      "occupationRisk": "low",
+      "sourceOfWealthVerified": true,
+      "productComplexity": "complex",
+      "alerts90d": 2,
+      "adverseMedia": false,
+      "riskProfile": "growth",
+      "lastReviewDaysAgo": 700
+    }
+  ],
+  "accounts": [
+    {
+      "id": "acc-1001",
+      "clientId": "c1",
+      "name": "Hollis Individual",
+      "cash": 85000,
+      "positions": {
+        "LKSP-T": 150,
+        "ORVN": 200,
+        "BNDX-F": 1200
+      }
+    },
+    {
+      "id": "acc-1002",
+      "clientId": "c2",
+      "name": "Hollow Creek Trust",
+      "cash": 210000,
+      "positions": {
+        "LKSP-T": 2500,
+        "ORVN": 3000,
+        "HLXR": 800
+      }
+    },
+    {
+      "id": "acc-1004",
+      "clientId": "c4",
+      "name": "Park Retirement",
+      "cash": 40000,
+      "positions": {
+        "BNDX-F": 3000,
+        "ORVN": 200
+      }
+    }
+  ],
+  "instruments": [
+    {
+      "symbol": "LKSP-T",
+      "name": "Lakeshore Technologies (fictional)",
+      "sector": "Technology",
+      "price": 182.4,
+      "priceAgeSec": 4,
+      "complexity": "standard",
+      "restricted": false,
+      "adv": 1200000
+    },
+    {
+      "symbol": "ORVN",
+      "name": "Orvane Healthcare (fictional)",
+      "sector": "Healthcare",
+      "price": 64.1,
+      "priceAgeSec": 6,
+      "complexity": "standard",
+      "restricted": false,
+      "adv": 800000
+    },
+    {
+      "symbol": "BNDX-F",
+      "name": "Brightfield Aggregate Bond ETF (fictional)",
+      "sector": "Fixed Income",
+      "price": 48.9,
+      "priceAgeSec": 3,
+      "complexity": "standard",
+      "restricted": false,
+      "adv": 2500000
+    },
+    {
+      "symbol": "HLXR",
+      "name": "Helixar Biotech (fictional)",
+      "sector": "Healthcare",
+      "price": 12.75,
+      "priceAgeSec": 5,
+      "complexity": "standard",
+      "restricted": true,
+      "adv": 300000
+    },
+    {
+      "symbol": "TQLV",
+      "name": "3x Leveraged Tech ETP (fictional)",
+      "sector": "Technology",
+      "price": 38.2,
+      "priceAgeSec": 2,
+      "complexity": "complex",
+      "restricted": false,
+      "adv": 600000
+    },
+    {
+      "symbol": "MRDN",
+      "name": "Meridane Energy (fictional)",
+      "sector": "Energy",
+      "price": 27.3,
+      "priceAgeSec": 95,
+      "complexity": "standard",
+      "restricted": false,
+      "adv": 150000
+    }
+  ],
+  "mandates": {
+    "conservative": {
+      "maxSinglePositionPct": 10,
+      "maxSectorPct": 25,
+      "complexAllowed": false
+    },
+    "moderate": {
+      "maxSinglePositionPct": 15,
+      "maxSectorPct": 35,
+      "complexAllowed": false
+    },
+    "growth": {
+      "maxSinglePositionPct": 20,
+      "maxSectorPct": 45,
+      "complexAllowed": true
+    },
+    "aggressive": {
+      "maxSinglePositionPct": 25,
+      "maxSectorPct": 60,
+      "complexAllowed": true
+    }
+  }
+}

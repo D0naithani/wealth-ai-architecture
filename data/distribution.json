@@ -1,0 +1,17 @@
+{
+  "_note": "Fictional financial advisors at fictional intermediary firms, covered by Larkspur's wholesalers.",
+  "advisors": [
+    { "id": "a1", "name": "Rebecca Torres", "firm": "Harborline Financial", "territory": "Northeast", "city": "Boston", "segment": "RIA", "aumWithLarkspurM": 42.5, "flows90dM": -6.8, "holdings": ["LCG", "LDI"], "interests": ["income", "retirement"], "lastMeetingDaysAgo": 74, "emailOpens30d": 1, "webinarAttended": false, "notes": "Moved part of LCG into a passive alternative last quarter." },
+    { "id": "a2", "name": "James Whitfield", "firm": "Crestmoor Wealth", "territory": "Northeast", "city": "Hartford", "segment": "Broker-dealer", "aumWithLarkspurM": 18.2, "flows90dM": 3.1, "holdings": ["LSB"], "interests": ["fixed income", "rates"], "lastMeetingDaysAgo": 12, "emailOpens30d": 6, "webinarAttended": true, "notes": "Asked for duration positioning commentary." },
+    { "id": "a3", "name": "Anika Desai", "firm": "Northgate Advisors", "territory": "Northeast", "city": "New York", "segment": "RIA", "aumWithLarkspurM": 65.0, "flows90dM": 1.2, "holdings": ["LCG", "LGO", "LMA"], "interests": ["global equity", "multi-asset"], "lastMeetingDaysAgo": 33, "emailOpens30d": 4, "webinarAttended": true, "notes": "Building a model portfolio for retiring clients." },
+    { "id": "a4", "name": "Thomas Reilly", "firm": "Bayview Partners", "territory": "Northeast", "city": "Providence", "segment": "Independent", "aumWithLarkspurM": 7.9, "flows90dM": 0.0, "holdings": ["LDI"], "interests": ["income"], "lastMeetingDaysAgo": 140, "emailOpens30d": 0, "webinarAttended": false, "notes": "" },
+    { "id": "a5", "name": "Sofia Alvarez", "firm": "Pacific Crest Advisory", "territory": "West", "city": "San Diego", "segment": "RIA", "aumWithLarkspurM": 51.3, "flows90dM": -9.4, "holdings": ["LCG", "LSB"], "interests": ["growth", "tax efficiency"], "lastMeetingDaysAgo": 58, "emailOpens30d": 2, "webinarAttended": false, "notes": "Reviewing growth managers after a weak quarter." },
+    { "id": "a6", "name": "Kevin Nguyen", "firm": "Summit Ridge Wealth", "territory": "West", "city": "Denver", "segment": "Broker-dealer", "aumWithLarkspurM": 23.7, "flows90dM": 4.6, "holdings": ["LGO", "LMA"], "interests": ["global equity"], "lastMeetingDaysAgo": 20, "emailOpens30d": 5, "webinarAttended": true, "notes": "" }
+  ],
+  "research": [
+    { "id": "r1", "title": "Duration positioning for 2027", "topics": ["fixed income", "rates"], "fundIds": ["LSB"], "daysAgo": 6, "audience": "advisor_use" },
+    { "id": "r2", "title": "Income in a slower-growth year", "topics": ["income", "retirement", "multi-asset"], "fundIds": ["LDI", "LMA"], "daysAgo": 10, "audience": "advisor_use" },
+    { "id": "r3", "title": "Global equity: where we see breadth", "topics": ["global equity"], "fundIds": ["LGO"], "daysAgo": 15, "audience": "advisor_use" },
+    { "id": "r4", "title": "Internal: growth team attribution deep-dive", "topics": ["growth"], "fundIds": ["LCG"], "daysAgo": 4, "audience": "internal_only" }
+  ]
+}
