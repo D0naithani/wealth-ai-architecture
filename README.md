@@ -9,7 +9,7 @@ AI and data architecture for an asset and wealth manager, from L2 blueprint to L
 | | Capability | Key decision | Option rejected |
 |---|---|---|---|
 | 1 | Advisor intelligence (distribution) | Entitlements and data licensing enforced in the tools the agent calls | Telling the model what it may use |
-| 2 | SENTINEL pre-trade control | No generative model in the execution path; stale data holds risk-increasing orders | LLM risk scoring inline; allow-with-warning |
+| 2 | SENTINEL pre-trade market abuse controls | Detect insider dealing, wash trades, layering, marking the close and front-running at order entry; keep a smaller post-trade backstop | Eliminating post-trade surveillance; LLM scoring inline |
 | 3 | Client risk rating & case management | Configure on Salesforce with maker-checker approvals | Custom-built case tool; standalone vendor product |
 | 4 | Content compliance pre-review | Deterministic screens; humans approve | An LLM reviewer that approves |
 | 5 | Institutional client reporting | Figures calculated; AI writes narrative; every claim verified | Model-generated figures |
@@ -24,7 +24,7 @@ AI and data architecture for an asset and wealth manager, from L2 blueprint to L
 ## Code
 
 - `site/`: demo website (React, TypeScript, Tailwind) running the reference decision engines in the browser
-- `java/sentinel-service/`: SENTINEL as a Java HTTP service (decisions, releases with recheck, audit), no dependencies
+- `java/sentinel-service/`: SENTINEL as a Java HTTP service (market abuse and PAD checks, releases with recheck, audit), no dependencies; parity-tested against 6,300 TypeScript cases
 - `python/`: MCP server for advisor intelligence, evaluation harness, and the risk-rating and client-reporting engines
 - `data/`, `fixtures/`: shared demo data, and reference outputs that the Java and Python engines must match exactly
 

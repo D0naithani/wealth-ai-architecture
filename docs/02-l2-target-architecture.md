@@ -52,7 +52,7 @@ Cross-cutting: **Entra ID** (roles, territories), **immutable audit log**, **eve
 | Agent orchestrator | Prompt assembly, tool selection, retries, eval hooks | Read data directly; decide entitlements |
 | Model gateway | Provider routing, region pinning, logging, spend caps | Store prompts beyond retention policy |
 | MCP tool gateway | Identity binding, entitlement + licence checks, audit, rate limits | Accept identity from tool arguments |
-| SENTINEL | Pre-trade decisions, release workflow, decision receipts | Call a generative model; override broker limits |
+| SENTINEL | Pre-trade market abuse, PAD and mandate decisions; release workflow; STOR referral packages | Call a generative model; override broker limits; decide to file a STOR |
 | Risk rating & case flows | Ratings, review schedule, case lifecycle, maker-checker | Let a preparer approve their own case |
 | Content pre-review | Mechanical compliance screens | Approve content |
 | Attribution + verifier | Calculated effects; checking narrative claims | Let narrative change numbers |
@@ -103,7 +103,7 @@ Knowledge assets carry two labels that tools enforce: **audience** (`advisor_use
 | Capability | Path |
 |---|---|
 | Advisor intelligence | Salesforce/Teams → orchestrator → MCP (territory + licence) → Snowflake/research → Claude drafts from returned facts → wholesaler sends |
-| SENTINEL | OMS intent → checks → allow/warn/pause/review/block → authorised release → recheck → broker |
+| SENTINEL | OMS intent + control-room lists + working orders → checks → allow/warn/pause/review/block → authorised release → recheck → broker; abuse flags → STOR referral → post-trade outcomes tune thresholds |
 | Client risk & cases | Rating flow → triggers on events/dates → ops prepares → compliance approves |
 | Content compliance | Marketo draft → pre-review rules → principal approval → archive |
 | Client reporting | Attribution → Claude narrative → verifier → reviewer release |

@@ -1,5 +1,5 @@
 {
-  "_note": "Fictional private wealth clients and accounts. Prices and positions are illustrative.",
+  "_note": "Fictional private wealth clients, accounts, staff dealing and order data. Prices and positions are illustrative.",
   "clients": [
     {
       "id": "c1",
@@ -84,10 +84,24 @@
       "name": "Hollis Individual",
       "cash": 85000,
       "positions": {
-        "LKSP-T": 150,
+        "LKSP-T": 120,
         "ORVN": 200,
         "BNDX-F": 1200
-      }
+      },
+      "kind": "client",
+      "typicalOrderNotional": 8000
+    },
+    {
+      "id": "acc-1003",
+      "clientId": "c1",
+      "name": "Hollis Retirement",
+      "cash": 30000,
+      "positions": {
+        "LKSP-T": 200,
+        "BNDX-F": 400
+      },
+      "kind": "client",
+      "typicalOrderNotional": 5000
     },
     {
       "id": "acc-1002",
@@ -95,10 +109,12 @@
       "name": "Hollow Creek Trust",
       "cash": 210000,
       "positions": {
-        "LKSP-T": 2500,
-        "ORVN": 3000,
+        "LKSP-T": 300,
+        "ORVN": 700,
         "HLXR": 800
-      }
+      },
+      "kind": "client",
+      "typicalOrderNotional": 5000
     },
     {
       "id": "acc-1004",
@@ -108,7 +124,24 @@
       "positions": {
         "BNDX-F": 3000,
         "ORVN": 200
-      }
+      },
+      "kind": "client",
+      "typicalOrderNotional": 6000
+    },
+    {
+      "id": "acc-9001",
+      "clientId": "e_daniel",
+      "name": "Daniel Okoye PA (staff)",
+      "cash": 25000,
+      "positions": {
+        "ORVN": 60
+      },
+      "kind": "pad",
+      "ownerUserId": "u_daniel",
+      "lastBuyDaysAgo": {
+        "ORVN": 12
+      },
+      "typicalOrderNotional": 2000
     }
   ],
   "instruments": [
@@ -120,7 +153,11 @@
       "priceAgeSec": 4,
       "complexity": "standard",
       "restricted": false,
-      "adv": 1200000
+      "adv": 1200000,
+      "watchList": false,
+      "insiderUserIds": [],
+      "eventInDays": null,
+      "eventName": null
     },
     {
       "symbol": "ORVN",
@@ -130,7 +167,11 @@
       "priceAgeSec": 6,
       "complexity": "standard",
       "restricted": false,
-      "adv": 800000
+      "adv": 800000,
+      "watchList": false,
+      "insiderUserIds": [],
+      "eventInDays": 2,
+      "eventName": "Q4 results"
     },
     {
       "symbol": "BNDX-F",
@@ -140,7 +181,11 @@
       "priceAgeSec": 3,
       "complexity": "standard",
       "restricted": false,
-      "adv": 2500000
+      "adv": 2500000,
+      "watchList": false,
+      "insiderUserIds": [],
+      "eventInDays": null,
+      "eventName": null
     },
     {
       "symbol": "HLXR",
@@ -150,7 +195,11 @@
       "priceAgeSec": 5,
       "complexity": "standard",
       "restricted": true,
-      "adv": 300000
+      "adv": 300000,
+      "watchList": false,
+      "insiderUserIds": [],
+      "eventInDays": null,
+      "eventName": null
     },
     {
       "symbol": "TQLV",
@@ -160,7 +209,11 @@
       "priceAgeSec": 2,
       "complexity": "complex",
       "restricted": false,
-      "adv": 600000
+      "adv": 600000,
+      "watchList": false,
+      "insiderUserIds": [],
+      "eventInDays": null,
+      "eventName": null
     },
     {
       "symbol": "MRDN",
@@ -170,7 +223,28 @@
       "priceAgeSec": 95,
       "complexity": "standard",
       "restricted": false,
-      "adv": 150000
+      "adv": 150000,
+      "watchList": false,
+      "insiderUserIds": [],
+      "eventInDays": null,
+      "eventName": null
+    },
+    {
+      "symbol": "KSTL",
+      "name": "Kestrel Mining (fictional)",
+      "sector": "Materials",
+      "price": 41.6,
+      "priceAgeSec": 3,
+      "complexity": "standard",
+      "restricted": false,
+      "adv": 900000,
+      "watchList": true,
+      "insiderUserIds": [
+        "u_daniel"
+      ],
+      "watchReason": "Firm advising on a possible acquisition (inside information)",
+      "eventInDays": null,
+      "eventName": null
     }
   ],
   "mandates": {
@@ -194,5 +268,104 @@
       "maxSectorPct": 60,
       "complexAllowed": true
     }
+  },
+  "employees": [
+    {
+      "id": "e_daniel",
+      "userId": "u_daniel",
+      "name": "Daniel Okoye (staff personal account)",
+      "type": "individual",
+      "country": "US",
+      "pep": false,
+      "occupationRisk": "low",
+      "sourceOfWealthVerified": true,
+      "productComplexity": "standard",
+      "alerts90d": 0,
+      "adverseMedia": false,
+      "riskProfile": "growth",
+      "lastReviewDaysAgo": 60
+    }
+  ],
+  "workingOrders": [
+    {
+      "id": "W-1",
+      "accountId": "acc-1003",
+      "symbol": "LKSP-T",
+      "side": "sell",
+      "quantity": 150,
+      "limitPrice": 182.4,
+      "placedBy": "u_elena",
+      "minutesAgo": 2,
+      "type": "client"
+    },
+    {
+      "id": "W-2",
+      "accountId": "BLOCK-PW",
+      "symbol": "BNDX-F",
+      "side": "buy",
+      "quantity": 400000,
+      "limitPrice": 49.0,
+      "placedBy": "u_daniel",
+      "minutesAgo": 15,
+      "type": "client_block"
+    },
+    {
+      "id": "W-3",
+      "accountId": "acc-1004",
+      "symbol": "LKSP-T",
+      "side": "buy",
+      "quantity": 50,
+      "limitPrice": 181.9,
+      "placedBy": "u_daniel",
+      "minutesAgo": 3,
+      "type": "client"
+    },
+    {
+      "id": "W-4",
+      "accountId": "acc-1004",
+      "symbol": "LKSP-T",
+      "side": "buy",
+      "quantity": 50,
+      "limitPrice": 181.6,
+      "placedBy": "u_daniel",
+      "minutesAgo": 3,
+      "type": "client"
+    },
+    {
+      "id": "W-5",
+      "accountId": "acc-1004",
+      "symbol": "LKSP-T",
+      "side": "buy",
+      "quantity": 50,
+      "limitPrice": 181.3,
+      "placedBy": "u_daniel",
+      "minutesAgo": 2,
+      "type": "client"
+    }
+  ],
+  "traderActivity": {
+    "u_daniel": {
+      "LKSP-T": {
+        "ordersPlaced1h": 26,
+        "ordersCancelled1h": 24
+      }
+    },
+    "u_elena": {
+      "ORVN": {
+        "ordersPlaced1h": 3,
+        "ordersCancelled1h": 0
+      }
+    }
+  },
+  "padPreClearances": [
+    {
+      "userId": "u_daniel",
+      "symbol": "LKSP-T",
+      "side": "buy",
+      "validForMinutes": 120
+    }
+  ],
+  "session": {
+    "minutesToClose": 240
   }
 }

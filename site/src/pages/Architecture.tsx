@@ -8,7 +8,7 @@ const DOCS = [
   ["Current state & gap analysis", "docs/01-current-state-and-gap-analysis.md"],
   ["L2 target architecture", "docs/02-l2-target-architecture.md"],
   ["L4 · Advisor intelligence", "docs/03-l4-advisor-intelligence.md"],
-  ["L4 · Sentinel pre-trade control", "docs/04-l4-sentinel-pre-trade.md"],
+  ["L4 · Sentinel pre-trade market abuse controls", "docs/04-l4-sentinel-pre-trade.md"],
   ["L4 · Client risk rating & cases", "docs/05-l4-client-risk-and-cases.md"],
   ["Roadmap, resources & cost", "docs/06-roadmap-and-cost.md"],
   ["Risk register", "docs/07-risk-register.md"],
@@ -21,7 +21,7 @@ const SOURCING = [
   ["Internal assistant surface", "Configure", "Copilot Studio in Teams over the same MCP tools"],
   ["Foundation model", "Buy", "Claude via AWS Bedrock (region pinning, no training on data)"],
   ["Tool gateway & entitlements", "Build", "Small MCP service; the firm's differentiating control layer"],
-  ["Pre-trade checks (Sentinel)", "Build", "Firm-specific mandate and suitability logic; broker limits stay authoritative"],
+  ["Pre-trade checks (Sentinel)", "Build", "Firm-specific abuse, PAD and mandate logic needing live control-room data; broker limits stay authoritative"],
   ["Marketing review workflow", "Configure", "Existing Marketo/Adobe approvals; pre-review rules added as a step"],
   ["Attribution", "Reuse / build", "Existing performance system feeds; thin verifier service added"],
 ];

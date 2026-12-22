@@ -21,7 +21,7 @@ import static com.larkspur.sentinel.Json.*;
 /**
  * HTTP API for SENTINEL (JDK built-in server, no dependencies).
  *
- *   POST /v1/decisions                                   order intent → decision receipt
+ *   POST /v1/decisions                                   order intent (+ optional minutes_to_close) → decision receipt
  *   POST /v1/decisions/{intentId}/{version}/releases     {released_by, reason} → recheck → new receipt (403 if refused)
  *   GET  /v1/audit                                       append-only audit trail
  *   GET  /health
@@ -34,6 +34,7 @@ public final class SentinelServer {
     private final HttpServer http;
     private final Map<String, Intent> intents = new ConcurrentHashMap<>();
     private final Map<String, Receipt> receipts = new ConcurrentHashMap<>();
+    private final Map<String, Integer> closes = new ConcurrentHashMap<>();
     private final Map<String, List<ReleaseGrant>> grants = new ConcurrentHashMap<>();
     private final List<Map<String, Object>> audit = java.util.Collections.synchronizedList(new ArrayList<>());
 
@@ -69,8 +70,10 @@ public final class SentinelServer {
             num(b.get("quantity")), num(b.get("limit_price")), str(b.get("submitted_by")));
         if (!i.side().equals("buy") && !i.side().equals("sell")) throw new IllegalArgumentException("side must be buy or sell");
         if (i.quantity() <= 0 || i.limitPrice() <= 0) throw new IllegalArgumentException("quantity and limit_price must be positive");
-        Receipt r = SentinelEngine.evaluate(i, data.stateFor(i), Instant.now(), List.of());
+        int close = b.get("minutes_to_close") == null ? data.minutesToClose : (int) num(b.get("minutes_to_close"));
+        Receipt r = SentinelEngine.evaluate(i, data.stateFor(i, close), Instant.now(), List.of());
         intents.put(key(i.intentId(), i.version()), i);
+        closes.put(key(i.intentId(), i.version()), close);
         receipts.put(key(i.intentId(), i.version()), r);
         log(i.submittedBy(), "checked", i, r.outcome().name().toLowerCase() + " " + r.reasonCodes());
         send(ex, 200, receiptJson(r));
@@ -86,7 +89,7 @@ public final class SentinelServer {
         String refusal = SentinelEngine.validateRelease(r, i, u, reason);
         if (refusal != null) { log(u.id(), "release_refused", i, refusal); send(ex, 403, Map.of("error", refusal)); return; }
         grants.computeIfAbsent(k, x -> new ArrayList<>()).add(new ReleaseGrant(u.id(), u.name(), u.role(), reason.trim(), version));
-        Receipt again = SentinelEngine.evaluate(i, data.stateFor(i), Instant.now(), grants.get(k)); // release = permission to recheck
+        Receipt again = SentinelEngine.evaluate(i, data.stateFor(i, closes.get(k)), Instant.now(), grants.get(k)); // release = permission to recheck
         receipts.put(k, again);
         log(u.id(), "released_and_rechecked", i, again.outcome().name().toLowerCase() + " " + again.reasonCodes());
         send(ex, 200, receiptJson(again));
@@ -103,10 +106,12 @@ public final class SentinelServer {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("intent_id", r.intentId()); m.put("version", r.version()); m.put("outcome", r.outcome());
         m.put("reason_codes", r.reasonCodes());
+        m.put("abuse_flags", r.abuseFlags()); m.put("stor_assessment", r.storAssessment());
         List<Object> checks = new ArrayList<>();
         for (Check c : r.checks()) {
             Map<String, Object> cm = new LinkedHashMap<>();
-            cm.put("code", c.code()); cm.put("name", c.name()); cm.put("result", c.result()); cm.put("detail", c.detail());
+            cm.put("code", c.code()); cm.put("name", c.name()); cm.put("group", c.group().name().toLowerCase()); cm.put("result", c.result()); cm.put("detail", c.detail());
+            cm.put("reg_ref", c.regRef());
             cm.put("hard", c.hard()); cm.put("releasable_by", c.releasableBy());
             checks.add(cm);
         }

@@ -10,9 +10,10 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { evaluate, type Intent, type ReleaseGrant } from "@/lib/engines/sentinel";
+import { stateFor } from "@/lib/sentinelState";
 import { rateClient, caseTriggers } from "@/lib/engines/riskRating";
 import { attribute, draftCommentary, verifyCommentary } from "@/lib/engines/clientReporting";
-import { ACCOUNTS, CLIENTS, INSTITUTIONAL, INSTRUMENTS, MANDATES, userById, type Client } from "@/lib/data";
+import { ACCOUNTS, CLIENTS, INSTITUTIONAL, INSTRUMENTS, userById, type Client } from "@/lib/data";
 
 const DIR = path.resolve(import.meta.dirname, "../../fixtures");
 const NOW = new Date("2027-01-15T15:00:00Z");
@@ -21,18 +22,17 @@ const r6 = (n: number) => Math.round(n * 1e6) / 1e6;
 function sentinelCases() {
   const out: unknown[] = [];
   let n = 0;
-  const hannah = userById("u_hannah")!, daniel = userById("u_daniel")!;
+  const grantFor = (id: string): ReleaseGrant[] => { const u = userById(id)!; return [{ userId: u.id, userName: u.name, role: u.role, reason: "Parity fixture release reason", version: 1 }]; };
   for (const acc of ACCOUNTS) for (const ins of INSTRUMENTS) for (const side of ["buy", "sell"] as const)
-    for (const qty of [10, 100, 600, 5000]) for (const pxMul of [1, 1.08, 1.2]) for (const rel of ["none", "compliance", "pm"]) {
-      const client = CLIENTS.find((c) => c.id === acc.clientId)!;
-      const intent: Intent = { intentId: `T-${++n}`, version: 1, accountId: acc.id, symbol: ins.symbol, side, quantity: qty, limitPrice: Math.round(ins.price * pxMul * 100) / 100, submittedBy: "u_elena" };
-      const releases: ReleaseGrant[] = rel === "none" ? [] : [{ userId: (rel === "pm" ? daniel : hannah).id, userName: (rel === "pm" ? daniel : hannah).name, role: (rel === "pm" ? daniel : hannah).role, reason: "Parity fixture release reason", version: 1 }];
-      const st = { account: acc, client, clientBand: rateClient(client).band, instrument: ins, instruments: INSTRUMENTS, mandate: MANDATES[client.riskProfile] };
-      const r = evaluate(intent, st, NOW, releases);
-      out.push({ intent, release: rel, outcome: r.outcome, reasonCodes: r.reasonCodes, riskIncreasing: r.riskIncreasing,
-        positionPctAfter: r6(r.exposure.positionPctAfter), sectorPctAfter: r6(r.exposure.sectorPctAfter), notional: r6(r.exposure.notional),
-        released: (r.releasedBy ?? []).map((x) => x.userId) });
-    }
+    for (const qty of [10, 250, 5000]) for (const pxMul of [0.985, 1.07, 1.2]) for (const rel of ["none", "u_hannah", "u_daniel"])
+      for (const submittedBy of ["u_elena", "u_daniel"]) for (const close of [240, 5]) {
+        if (rel === submittedBy) continue;
+        const intent: Intent = { intentId: `T-${++n}`, version: 1, accountId: acc.id, symbol: ins.symbol, side, quantity: qty, limitPrice: Math.round(ins.price * pxMul * 100) / 100, submittedBy };
+        const r = evaluate(intent, stateFor(intent, close), NOW, rel === "none" ? [] : grantFor(rel));
+        out.push({ intent, release: rel, minutesToClose: close, outcome: r.outcome, reasonCodes: r.reasonCodes, abuseFlags: r.abuseFlags, riskIncreasing: r.riskIncreasing,
+          positionPctAfter: r6(r.exposure.positionPctAfter), sectorPctAfter: r6(r.exposure.sectorPctAfter), notional: r6(r.exposure.notional),
+          released: (r.releasedBy ?? []).map((x) => x.userId) });
+      }
   return out;
 }
 
@@ -70,7 +70,9 @@ const FILES: Record<string, () => unknown> = { "sentinel_cases.json": sentinelCa
 describe("parity fixtures", () => {
   for (const [file, build] of Object.entries(FILES)) {
     it(`${file} matches the TypeScript engines`, () => {
-      const json = JSON.stringify({ generatedBy: "site/tests/fixtures.test.ts", now: NOW.toISOString(), cases: build() }, null, 1) + "\n";
+      const cases = build() as unknown[];
+      // One case per line keeps the large Sentinel file compact and diff-friendly.
+      const json = `{"generatedBy":"site/tests/fixtures.test.ts","now":"${NOW.toISOString()}","cases":[\n${cases.map((c) => JSON.stringify(c)).join(",\n")}\n]}\n`;
       const p = path.join(DIR, file);
       if (process.env.EXPORT_FIXTURES) writeFileSync(p, json);
       expect(existsSync(p)).toBe(true);

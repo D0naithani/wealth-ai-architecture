@@ -21,7 +21,7 @@ const LAYERS: { id: string; title: string; boxes: Box[] }[] = [
     { id: "eval", label: "Evaluation & monitoring", sub: "Golden sets, leakage tests, cost", sourcing: "build", caps: ["advisor", "content", "reporting"] },
   ] },
   { id: "dec", title: "Decision services (deterministic)", boxes: [
-    { id: "snt", label: "SENTINEL", sub: "Pre-trade checks & release workflow", sourcing: "build", caps: ["sentinel"] },
+    { id: "snt", label: "SENTINEL", sub: "Pre-trade market abuse & PAD checks", sourcing: "build", caps: ["sentinel"] },
     { id: "rr", label: "Risk rating & case flows", sub: "Salesforce Flow + Apex, maker-checker", sourcing: "configure", caps: ["risk", "sentinel"] },
     { id: "cpr", label: "Content pre-review", sub: "Disclosure, claims & licence rules", sourcing: "build", caps: ["content"] },
     { id: "att", label: "Attribution + verifier", sub: "Brinson calc; claim checking", sourcing: "build", caps: ["reporting"] },
@@ -51,7 +51,7 @@ const SOURCING_DOT: Record<Sourcing, string> = { reuse: "bg-slate-400", configur
 
 const CAPS: { id: Cap; label: string; path: string }[] = [
   { id: "advisor", label: "Advisor intelligence", path: "Salesforce / Teams → orchestrator → MCP gateway checks territory & licence → Snowflake, research → Claude drafts from returned facts only → wholesaler edits and sends" },
-  { id: "sentinel", label: "Sentinel pre-trade", path: "OMS order intent → SENTINEL (mandate, suitability, KYC band, freshness) → allow / warn / pause / review / block → release by authorised role → recheck → broker (authoritative limits)" },
+  { id: "sentinel", label: "Sentinel pre-trade", path: "OMS order intent → SENTINEL (insider & watch lists, wash, layering, close, front-running, PAD, mandate) → allow / warn / pause / review / block → release by authorised role → recheck → broker (authoritative limits)" },
   { id: "risk", label: "Client risk & cases", path: "Client factors in Salesforce → rating flow sets band → alerts & review dates on event bus open cases → operations prepares → compliance approves (senior for High)" },
   { id: "content", label: "Content compliance", path: "Marketo draft → pre-review rules check claims, disclosures, figures vs performance feed, licence registry → principal approval → archive" },
   { id: "reporting", label: "Client reporting", path: "Holdings & returns → attribution engine → Claude writes narrative from calculated facts → verifier checks every number & claim → reviewer releases" },

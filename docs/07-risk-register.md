@@ -14,3 +14,4 @@
 | R10 | Run cost grows faster than value | Cost | Medium | Low | Gateway spend caps; per-capability cost dashboards; cache stable tool results | Platform |
 | R11 | Users over-trust AI briefs | Adoption | Medium | Medium | Citations on every line; "draft" labels; training; sample review by sales management | Sales ops |
 | R12 | Regulatory expectations on AI change | Regulatory | Medium | Medium | Model inventory entry per use case; documented purpose, data and controls; periodic review | Model risk |
+| R13 | Pre-trade abuse checks treated as replacing post-trade surveillance | Regulatory | Medium | High | ADR-009: post-trade stays as backstop; coverage reduced only with shadow-mode evidence and compliance sign-off | Head of surveillance |

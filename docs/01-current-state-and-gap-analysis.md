@@ -33,6 +33,7 @@
 | Entitlements that follow the user into AI | Territory rules exist in Salesforce and Power BI only | High | Identity-bound tools; entitlements derived from Salesforce territory model (build) |
 | Licensed-data control | Vendor rights tracked in contracts, not systems | High | Licensed-data registry consulted by tools and content checks (build, small) |
 | Pre-trade suitability evidence | Manual, unstructured | High | SENTINEL decision service on the OMS route (build) |
+| Market abuse detection | Post-trade alerts only; abuse found after execution | High | SENTINEL pre-trade abuse checks; post-trade kept as backstop (ADR-009) |
 | Client risk rating & case workflow | Spreadsheets and email | High | Salesforce rating flow + case management with maker-checker (configure) |
 | Marketing pre-review | Fully manual | Medium | Rules step inside existing Marketo approval (build rules, configure workflow) |
 | Report commentary | Manual, re-typed figures | Medium | Attribution feed + drafting + claim verifier (reuse + build) |
@@ -48,7 +49,7 @@
 | Assistant surface | **Configure** Copilot Studio in Teams + Salesforce panel | Meets users where they work | Bespoke chat web app |
 | Foundation model | **Buy** Claude via Bedrock | Region pinning, no training on prompts, firm's AWS controls | Self-hosted open model (ops burden, weaker drafting quality) |
 | Tool gateway & entitlements | **Build** (small MCP service) | Differentiating control; no product enforces this firm's territory + licence rules | Prompt-only instructions to the model |
-| Pre-trade checks | **Build** SENTINEL | Firm-specific mandates and release rules; broker limits remain authoritative | Rely on broker limits only (no suitability, no evidence) |
+| Pre-trade checks | **Build** SENTINEL | Firm-specific abuse, PAD and mandate rules using control-room data; broker limits remain authoritative | Rely on broker limits only (no suitability, no evidence) |
 | Marketing pre-review | **Build** rules, **configure** Marketo step | Rules are firm-specific; workflow exists | LLM reviewer that approves |
 | Attribution | **Reuse** performance system output; **build** verifier | Calculation already trusted | Model-computed performance |
 

@@ -12,3 +12,4 @@ Each record states the decision, the options rejected and why.
 | [006](ADR-006-model-via-bedrock-gateway.md) | Claude via AWS Bedrock behind a model gateway | Direct calls from each app; self-hosted open model |
 | [007](ADR-007-ai-drafts-humans-approve.md) | Content pre-review is deterministic; AI never approves | LLM reviewer that approves marketing content |
 | [008](ADR-008-numbers-calculated-not-generated.md) | Report figures are calculated and verified | Model writes figures from data it reads |
+| [009](ADR-009-shrink-not-eliminate-post-trade.md) | Detect market abuse pre-trade; keep a smaller post-trade backstop | Eliminating post-trade surveillance |

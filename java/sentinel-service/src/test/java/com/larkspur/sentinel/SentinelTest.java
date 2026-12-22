@@ -33,7 +33,10 @@ public final class SentinelTest {
     static void truthy(boolean b, String msg) { if (!b) throw new AssertionError(msg); }
 
     static Intent intent(String acc, String sym, String side, double qty, double px) { return new Intent("I-1", 1, acc, sym, side, qty, px, "u_elena"); }
-    static Receipt run(Intent i, ReleaseGrant... g) { return SentinelEngine.evaluate(i, data.stateFor(i), Instant.parse("2027-01-15T15:00:00Z"), List.of(g)); }
+    static Intent as(String user, String acc, String sym, String side, double qty, double px) { return new Intent("I-1", 1, acc, sym, side, qty, px, user); }
+    static Receipt run(Intent i, ReleaseGrant... g) { return runAt(i, 240, g); }
+    static Receipt runAt(Intent i, int close, ReleaseGrant... g) { return SentinelEngine.evaluate(i, data.stateFor(i, close), Instant.parse("2027-01-15T15:00:00Z"), List.of(g)); }
+    static final ReleaseGrant HANNAH = new ReleaseGrant("u_hannah", "Hannah Brooks", "compliance", "Reviewed and cleared by control room", 1);
 
     public static void main(String[] args) throws Exception {
         data = new Dataset(ROOT.resolve("data"));
@@ -71,6 +74,36 @@ public final class SentinelTest {
             truthy(SentinelEngine.canSubmit(r, i, true, Instant.parse("2027-01-15T15:03:00Z")).contains("expired"), "expired");
         });
 
+        System.out.println("Market abuse and personal dealing");
+        test("insider-list order is a hard block", () -> {
+            Receipt r = run(as("u_daniel", "acc-1002", "KSTL", "buy", 50, 41.6));
+            eq(Outcome.BLOCK, r.outcome(), "outcome");
+            truthy(r.reasonCodes().contains("INSIDER_LIST") && r.storAssessment(), "insider + STOR eligible");
+        });
+        test("watch-list order goes to the control room and can be cleared", () -> {
+            Intent i = as("u_elena", "acc-1002", "KSTL", "buy", 50, 41.6);
+            eq(List.of("WATCH_LIST"), run(i).abuseFlags(), "flags");
+            eq(Outcome.ALLOW, run(i, HANNAH).outcome(), "after release");
+        });
+        test("wash trade across same-owner accounts is blocked", () -> {
+            eq(true, run(intent("acc-1001", "LKSP-T", "buy", 10, 182.5)).reasonCodes().contains("WASH_TRADE"), "crossing");
+            eq(false, run(intent("acc-1001", "LKSP-T", "buy", 10, 182.3)).reasonCodes().contains("WASH_TRADE"), "not crossing");
+        });
+        test("layering from the trader's own resting orders", () ->
+            truthy(run(as("u_daniel", "acc-1002", "LKSP-T", "sell", 100, 182.4)).reasonCodes().contains("LAYERING"), "layering"));
+        test("marking the close only near the close", () -> {
+            Intent i = intent("acc-1002", "ORVN", "buy", 50, 65.2);
+            eq(false, runAt(i, 240).reasonCodes().contains("MARKING_CLOSE"), "midday");
+            eq(true, runAt(i, 5).reasonCodes().contains("MARKING_CLOSE"), "near close");
+        });
+        test("pre-announcement size and front-running and PAD rules", () -> {
+            truthy(run(intent("acc-1002", "ORVN", "buy", 250, 64.1)).reasonCodes().contains("PRE_ANNOUNCEMENT"), "pre-announcement");
+            truthy(run(as("u_daniel", "acc-9001", "BNDX-F", "buy", 20, 48.9)).reasonCodes().contains("FRONT_RUNNING"), "front-running");
+            truthy(run(as("u_daniel", "acc-9001", "ORVN", "buy", 10, 64.1)).reasonCodes().contains("PAD_PRECLEARANCE"), "pre-clearance");
+            truthy(run(as("u_daniel", "acc-9001", "ORVN", "sell", 10, 64.1)).reasonCodes().contains("PAD_HOLDING_PERIOD"), "holding period");
+            eq(List.of(), run(as("u_daniel", "acc-9001", "LKSP-T", "buy", 10, 182.4)).reasonCodes(), "cleared PAD trade");
+        });
+
         System.out.println("Parity with the TypeScript reference engine");
         test("matches all fixture cases (outcome, reason codes, exposure, releases)", () -> {
             Map<String, Object> fx = obj(parse(Files.readString(ROOT.resolve("fixtures/sentinel_cases.json"), StandardCharsets.UTF_8)));
@@ -80,13 +113,14 @@ public final class SentinelTest {
                 Intent i = new Intent(str(in.get("intentId")), (int) num(in.get("version")), str(in.get("accountId")), str(in.get("symbol")), str(in.get("side")),
                     num(in.get("quantity")), num(in.get("limitPrice")), str(in.get("submittedBy")));
                 String rel = str(c.get("release"));
-                List<ReleaseGrant> g = rel.equals("none") ? List.of() : List.of(rel.equals("pm")
-                    ? new ReleaseGrant("u_daniel", "Daniel Okoye", "portfolio_manager", "Parity fixture release reason", 1)
-                    : new ReleaseGrant("u_hannah", "Hannah Brooks", "compliance", "Parity fixture release reason", 1));
-                Receipt r = SentinelEngine.evaluate(i, data.stateFor(i), Instant.parse(str(fx.get("now"))), g);
-                String id = i.intentId() + " " + i.side() + " " + (long) i.quantity() + " " + i.symbol() + " " + i.accountId() + " rel=" + rel;
+                List<ReleaseGrant> g = List.of();
+                if (!rel.equals("none")) { User u = data.user(rel); g = List.of(new ReleaseGrant(u.id(), u.name(), u.role(), "Parity fixture release reason", 1)); }
+                int close = (int) num(c.get("minutesToClose"));
+                Receipt r = SentinelEngine.evaluate(i, data.stateFor(i, close), Instant.parse(str(fx.get("now"))), g);
+                String id = i.intentId() + " " + i.submittedBy() + " " + i.side() + " " + (long) i.quantity() + " " + i.symbol() + " " + i.accountId() + " close=" + close + " rel=" + rel;
                 eq(str(c.get("outcome")), r.outcome().name().toLowerCase(), id + " outcome");
                 eq(arr(c.get("reasonCodes")), new ArrayList<Object>(r.reasonCodes()), id + " reasons");
+                eq(arr(c.get("abuseFlags")), new ArrayList<Object>(r.abuseFlags()), id + " abuseFlags");
                 eq(c.get("riskIncreasing"), r.riskIncreasing(), id + " riskIncreasing");
                 eq(arr(c.get("released")), new ArrayList<Object>(r.releasedBy()), id + " released");
                 for (String[] f : new String[][]{{"positionPctAfter", "a"}, {"sectorPctAfter", "s"}, {"notional", "n"}}) {
@@ -96,7 +130,7 @@ public final class SentinelTest {
                 }
                 n++;
             }
-            truthy(n > 1000, "expected 1000+ cases, got " + n);
+            truthy(n > 5000, "expected 5000+ cases, got " + n);
             System.out.println("    (" + n + " cases)");
         });
 

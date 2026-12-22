@@ -1,0 +1,55 @@
+{
+  "_note": "Fictional post-trade surveillance alert dispositions (last quarter), used to calibrate pre-trade thresholds.",
+  "dispositions": [
+    {
+      "id": "PT-101",
+      "typology": "marking_the_close",
+      "advPct": 0.7,
+      "minutesToClose": 4,
+      "outcome": "escalated"
+    },
+    {
+      "id": "PT-102",
+      "typology": "marking_the_close",
+      "advPct": 0.4,
+      "minutesToClose": 7,
+      "outcome": "closed_no_concern"
+    },
+    {
+      "id": "PT-103",
+      "typology": "marking_the_close",
+      "advPct": 0.8,
+      "minutesToClose": 3,
+      "outcome": "escalated"
+    },
+    {
+      "id": "PT-104",
+      "typology": "layering",
+      "restingOrders": 2,
+      "outcome": "escalated"
+    },
+    {
+      "id": "PT-105",
+      "typology": "layering",
+      "restingOrders": 1,
+      "outcome": "closed_no_concern"
+    },
+    {
+      "id": "PT-106",
+      "typology": "insider_pre_announcement",
+      "notionalMultiple": 2.4,
+      "outcome": "escalated"
+    },
+    {
+      "id": "PT-107",
+      "typology": "insider_pre_announcement",
+      "notionalMultiple": 1.5,
+      "outcome": "closed_no_concern"
+    },
+    {
+      "id": "PT-108",
+      "typology": "wash_trade",
+      "outcome": "escalated"
+    }
+  ]
+}
